@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meat Grill - Bindura, Zimbabwe</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #ffa500;
+            font-family: 'Poppins', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 2px solid #ffa500;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* Navigation */
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            background: #111;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: #ffa500;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 15px;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ffd27f;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .gallery h2 {
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="logo">🔥 Meat Grill 🔥</h1>
+        <p>Bindura, Zimbabwe</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Menu</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h2>Welcome to Meat Grill</h2>
+        <p>Serving the juiciest grilled meats in Bindura — taste the fire!</p>
+    </section>
+
+    <section class="gallery">
+        <h2>Our Grill Favourites</h2>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1553163147-622ab57e0b23" alt="Grilled steak">
+            <img src="https://images.unsplash.com/photo-1606756790138-98c46ddb40a3" alt="BBQ ribs">
+            <img src="https://images.unsplash.com/photo-1565958011705-44e211f2b39a" alt="Chicken wings">
+            <img src="https://images.unsplash.com/photo-1601050690597-df4b1c5a32f1" alt="Burger and fries">
+            <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90" alt="Grilled skewers">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="BBQ platter">
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Meat Grill. All rights reserved.</p>
+        <p>Follow us on 
+            <a href="#" style="color:#ffa500; text-decoration:none;">Instagram</a> | 
+            <a href="#" style="color:#ffa500; text-decoration:none;">Facebook</a>
+        </p>
+    </footer>
+</body>
+</html>
