@@ -21,7 +21,7 @@
             --bg-page: #F8F9FA;       
             --white: #ffffff;
 
-            --header-height: 70px;  /* Smaller header for mobile */
+            --header-height: 70px;  
             --radius: 8px;           
             --shadow-card: 0 5px 15px rgba(0,0,0,0.1); 
             --transition: all 0.3s ease-in-out;
@@ -46,13 +46,17 @@
             letter-spacing: -0.02em;
         }
 
-        h1 { font-size: 2.5rem; color: var(--white); } 
+        h1 { font-size: 2.3rem; color: var(--white); } 
         h2 { font-size: 1.8rem; margin-bottom: 1rem; }
         h3 { font-size: 1.3rem; }
         
         .eyebrow {
+            text-transform: uppercase;
             font-size: 0.8rem;
+            font-weight: 700;
             letter-spacing: 0.1em;
+            color: var(--accent);
+            display: block;
             margin-bottom: 1rem;
         }
 
@@ -60,22 +64,34 @@
         .container {
             width: 100%;
             margin: 0 auto;
-            padding: 0 20px; /* Reduced padding for mobile */
+            padding: 0 16px; /* Tight padding for mobile */
         }
 
         .btn {
-            padding: 12px 24px; /* Smaller buttons */
-            font-size: 0.9rem;
-            display: block; /* Full width button on mobile */
+            display: block; /* Full width buttons by default */
+            padding: 12px 24px; 
+            font-weight: 700;
+            border-radius: var(--radius);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
             text-align: center;
         }
-
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--primary);
+            border: 2px solid var(--accent);
+        }
+        
         .btn-outline-inverted { 
-            margin-left: 0;
             margin-top: 10px; /* Stacked buttons */
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.3);
         }
 
-        .section-padding { padding: 60px 0; } /* Reduced section padding */
+        .section-padding { padding: 50px 0; } /* Reduced section padding */
 
         /* --- 4. NAVIGATION (Mobile Layout) --- */
         header {
@@ -95,40 +111,56 @@
         }
 
         .logo {
-            font-size: 1.3rem;
-            display: flex; /* Ensure logo wraps nicely */
-            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--white);
         }
         
-        .logo i { font-size: 1.2em; margin-right: 5px; }
+        .logo i { color: var(--accent); font-size: 1.5em; margin-right: 5px; }
 
-        /* Hide full menu on mobile and only show the main CTA button */
-        .nav-menu { display: none; } 
-        .nav-btn { display: inline-block; padding: 8px 16px; }
+        .nav-menu { display: none; } /* Hidden on mobile */
+        .nav-btn { padding: 8px 16px; font-size: 0.85rem; }
 
         /* --- 5. HERO SECTION (Mobile Layout) --- */
         #hero {
-            height: 70vh; /* Shorter height */
+            position: relative;
+            height: 70vh; 
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            padding-top: var(--header-height);
             text-align: center; /* Center text on mobile */
+            
+            background-image: url('https://images.unsplash.com/photo-1574360778004-94565780eb75?ixlib=rb-4.0.3&auto=format&fit=crop&w=2500&q=80');
+            background-size: cover;
             background-position: center 50%;
         }
         
         #hero::before {
-             /* Solid dark overlay for better contrast on small screens */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Solid Navy overlay for high contrast */
             background: rgba(0, 51, 102, 0.9);
+            z-index: 1;
         }
 
         .hero-content { 
-            max-width: 100%; 
+            position: relative; 
+            z-index: 2;
         }
         
         .hero-content p {
             font-size: 1.1rem;
+            color: #ADB5BD; 
             margin-bottom: 2rem;
         }
-
+        
         /* --- 6. SERVICES (Single Column Mobile Base) --- */
-        .section-header { margin-bottom: 40px; text-align: center; }
+        .section-header { margin-bottom: 30px; text-align: center; }
 
         .services-grid {
             display: grid;
@@ -138,7 +170,8 @@
 
         .service-card {
             padding: 25px;
-            border-bottom-width: 4px; /* Slightly thinner border */
+            border-bottom: 4px solid var(--primary); 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
         }
 
         .icon-box {
@@ -147,48 +180,71 @@
             margin-bottom: 15px;
         }
         
+        .service-card h3 { color: var(--primary); margin-bottom: 5px; }
+
+
         /* --- 7. WHY US (Single Column Mobile Base) --- */
-        #why-us { text-align: center; }
+        #why-us { background-color: var(--primary); color: var(--white); text-align: center; }
+        #why-us h2, #why-us p { color: var(--white); }
         
         .why-us-grid {
-            grid-template-columns: 1fr; /* Single column on mobile */
-            gap: 20px;
-            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two columns for quick comparison on mobile */
+            gap: 15px;
+            margin-top: 25px;
         }
-        .why-us-item { padding: 15px; }
-        .why-us-item i { font-size: 2rem; }
-        .why-us-item h4 { font-size: 1.8rem; }
+
+        .why-us-item {
+            text-align: center;
+            padding: 15px 10px;
+        }
+        .why-us-item i { font-size: 2rem; margin-bottom: 10px; }
+        .why-us-item h4 { font-size: 1.5rem; }
+        .why-us-item span { color: var(--white); font-size: 0.8rem; }
 
 
         /* --- 8. PRICING CTA (Mobile Base) --- */
-        #pricing { padding: 40px 0; }
-        #pricing h2 { font-size: 1.5rem; }
+        #pricing {
+            background-color: var(--accent); 
+            color: var(--primary);
+            text-align: center;
+            padding: 40px 0;
+        }
+        #pricing h2 { color: var(--primary); font-size: 1.5rem; }
+        .btn-pricing { display: inline-block; margin-top: 15px; }
 
 
-        /* --- 9. CONTACT (Single Column Mobile Base) --- */
+        /* --- 9. CONTACT (Stacked Mobile Base) --- */
         .contact-container {
+            display: grid;
             grid-template-columns: 1fr; /* Single column on mobile */
             gap: 30px;
         }
         
-        .map-wrapper { order: 2; min-height: 300px; } /* Push map to the bottom */
-        .form-wrapper { order: 1; padding: 30px; } /* Keep form at the top */
-        
-        /* --- FOOTER (Single Column Mobile Base) --- */
+        .map-wrapper { order: 2; min-height: 300px; } 
+        .form-wrapper { order: 1; padding: 30px; } 
+
+        .form-wrapper p { margin-bottom: 20px; }
+        form { gap: 15px; }
+        input, select, textarea { padding: 12px; }
+
+        /* --- FOOTER (Stacked Mobile Base) --- */
         footer { padding: 30px 0; }
         .footer-grid {
-            grid-template-columns: 1fr; /* Single column on mobile */
+            display: grid;
+            grid-template-columns: 1fr;
             gap: 20px;
             text-align: center;
         }
-        footer h4 { margin-top: 15px; margin-bottom: 10px; }
-        footer a { margin-bottom: 5px; }
+        footer h4 { color: var(--accent); font-size: 1.1rem; margin-bottom: 10px; }
+        .social-icons { margin-top: 15px; }
         .copyright { margin-top: 20px; }
 
         /* ======================================= */
         /* --- PROGRESSIVE ENHANCEMENT (DESKTOP) --- */
         /* ======================================= */
         @media (min-width: 1000px) {
+            
             /* --- Resetting Desktop Dimensions --- */
             .container { max-width: 1280px; padding: 0 32px; }
             .section-padding { padding: 100px 0; }
@@ -199,6 +255,10 @@
             header { height: 100px; }
             .logo { font-size: 1.8rem; }
             .nav-menu { display: flex; gap: 30px; } /* Show menu on desktop */
+            .nav-menu a {
+                color: #E9ECEF; font-weight: 600; font-size: 1rem; text-decoration: none; padding: 5px 0; transition: var(--transition);
+            }
+            .nav-menu a:hover { color: var(--accent); }
             .nav-btn { padding: 10px 24px; }
 
             /* --- Hero --- */
@@ -207,7 +267,7 @@
             .hero-content { max-width: 700px; }
             .hero-content p { font-size: 1.3rem; margin-bottom: 3rem; }
             #hero::before {
-                /* Gradient transition for the effect */
+                /* Gradient fade for the dramatic effect */
                 background: linear-gradient(
                     to right,
                     rgba(0, 51, 102, 0.9) 0%, 
@@ -223,15 +283,17 @@
                 grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Desktop grid */
                 gap: 30px;
             }
-            .service-card { padding: 40px; border-bottom-width: 6px; }
 
             /* --- Why Us --- */
             #why-us { text-align: left; }
             .why-us-grid {
-                grid-template-columns: repeat(4, 1fr); /* Desktop grid */
+                grid-template-columns: repeat(4, 1fr); /* Desktop 4-column grid */
                 gap: 30px;
                 margin-top: 40px;
             }
+            .why-us-item h4 { font-size: 2rem; }
+            .why-us-item span { font-size: 0.9rem; }
+
 
             /* --- Contact --- */
             .contact-container {
@@ -242,7 +304,6 @@
             .form-wrapper { order: 1; padding: 40px; } 
 
             /* --- Footer --- */
-            footer { padding: 40px 0; }
             .footer-grid {
                 grid-template-columns: 2fr 1fr 1fr 1fr;
                 gap: 30px;
@@ -406,7 +467,7 @@
                 <div>
                     <h4>K.S Fuel Injection</h4>
                     <p>Engineered for reliability. Zimbabwe's trusted source for high-precision fuel system repair.</p>
-                    <div class="social-icons" style="margin-top: 20px;">
+                    <div class="social-icons" style="margin-top: 15px;">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
                         <a href="#"><i class="fab fa-linkedin-in"></i></a>
                         <a href="#"><i class="fab fa-whatsapp"></i></a>
@@ -437,4 +498,5 @@
 
 </body>
 </html>
+
 
